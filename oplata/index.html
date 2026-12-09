@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Приём онлайн-оплаты для ИП, ООО и самозанятых: подключение от 1 дня</title>
+<meta name="description" content="Как начать принимать оплату картой и по СБП на сайте, в соцсетях и по ссылке. Подключение онлайн от 1 дня, комиссия только за успешные платежи.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f7f1e8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f1e8; --bg2:#efe6d8; --card:#fffdf9;
+  --ink:#17130f; --ink2:#3b342d; --mute:#6e655c;
+  --red:#ff5a36; --red-d:#e8461f; --red-soft:#ffe0d4;
+  --peach:#ffd6a8; --mint:#cfe9d6; --sky:#d9e4ff;
+  --line:#e6dccd;
+  --display:"Unbounded",system-ui,sans-serif;
+  --text:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --pad:clamp(16px,4vw,32px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:clamp(16px,1.1vw + 11px,18px);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
+[hidden]{display:none!important}
+
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:-.02em;text-decoration:none}
+.logo i{width:30px;height:30px;border-radius:10px;background:var(--ink);position:relative;flex:none}
+.logo i:before{content:"";position:absolute;left:7px;top:7px;width:16px;height:16px;border-radius:50% 50% 50% 4px;background:var(--red)}
+.top-cta{font-weight:700;font-size:15px;text-decoration:none;padding:10px 16px;border-radius:99px;border:1.5px solid var(--ink);white-space:nowrap}
+.top-cta:hover{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{padding:clamp(12px,3vw,40px) 0 clamp(48px,7vw,96px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px 7px 8px;font-size:14px;font-weight:600}
+.tag b{background:var(--red);color:#fff;border-radius:99px;padding:3px 9px;font-size:12px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,6.2vw,76px);line-height:1.02;letter-spacing:-.04em;margin:18px 0 18px}
+h1 .hl{position:relative;white-space:nowrap;color:var(--red)}
+h1 .hl svg{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.32em;overflow:visible}
+h1 .hl path{stroke:var(--red);stroke-width:7;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s .4s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sub{font-size:clamp(17px,1.4vw + 10px,20px);color:var(--ink2);max-width:560px;margin:0 0 26px}
+
+.seg{display:inline-flex;background:var(--bg2);border-radius:16px;padding:5px;margin:0 0 22px;max-width:100%}
+.seg button{border:0;background:transparent;color:var(--ink2);font:700 15px var(--text);padding:11px 16px;border-radius:12px;cursor:pointer;transition:.2s;white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 2px 10px rgba(23,19,15,.08)}
+
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#fff;font:800 18px var(--text);
+  padding:19px 30px;border-radius:18px;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s;
+  box-shadow:0 14px 30px -12px rgba(255,90,54,.65)}
+.btn:hover{background:var(--red-d);transform:translateY(-2px)}
+.trust{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);line-height:1.35}
+.trust .ic{width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:18px;flex:none}
+
+/* phone */
+.stage{position:relative;display:flex;justify-content:center;padding:10px 0}
+.blob{position:absolute;inset:8% 4% 4% 10%;background:var(--red);border-radius:42% 58% 52% 48%/48% 44% 56% 52%;transform:rotate(-8deg);opacity:.95}
+.phone{position:relative;width:min(300px,78vw);aspect-ratio:9/18.5;background:var(--ink);border-radius:44px;padding:12px;box-shadow:0 40px 70px -30px rgba(23,19,15,.55);transform:rotate(3deg)}
+.screen{height:100%;background:var(--card);border-radius:34px;padding:22px 18px;display:flex;flex-direction:column;overflow:hidden}
+.notch{width:90px;height:22px;background:var(--ink);border-radius:0 0 14px 14px;margin:-22px auto 16px}
+.scr-h{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.02em;margin-bottom:4px}
+.scr-s{font-size:12px;color:var(--mute);margin-bottom:16px}
+.prog{height:8px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;width:0;background:var(--red);border-radius:99px;transition:width .6s ease}
+.row{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;margin-bottom:8px;background:var(--bg);opacity:.45;transition:.45s}
+.row.on{opacity:1;background:#fff;box-shadow:0 4px 14px rgba(23,19,15,.06)}
+.row .c{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px;color:#fff;transition:.35s}
+.row.on .c{background:var(--red);border-color:var(--red)}
+.row .t{font-weight:700;font-size:13.5px;line-height:1.25}
+.row .d{font-size:11.5px;color:var(--mute)}
+.done{margin-top:auto;text-align:center;background:var(--ink);color:#fff;border-radius:14px;padding:12px;font-weight:700;font-size:14px;opacity:0;transform:translateY(10px);transition:.5s}
+.done.on{opacity:1;transform:none}
+.chip{position:absolute;background:var(--card);border-radius:16px;padding:10px 14px;box-shadow:0 14px 30px -14px rgba(23,19,15,.35);font-size:13px;line-height:1.25;animation:float 5s ease-in-out infinite}
+.chip b{display:block;font-family:var(--display);font-size:20px;letter-spacing:-.03em}
+.chip.a{left:0;top:18%}
+.chip.b{right:0;bottom:16%;animation-delay:-2.5s}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* ribbon */
+.ribbon{background:var(--ink);color:var(--bg);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg);margin:0 -10px}
+.track{display:flex;gap:44px;width:max-content;animation:run 28s linear infinite;font-family:var(--display);font-weight:600;font-size:clamp(15px,1.6vw,20px);white-space:nowrap}
+.track span:before{content:"✦";color:var(--red);margin-right:44px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* sections */
+section.s{padding:clamp(56px,8vw,110px) 0}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,4.2vw,52px);letter-spacing:-.035em;line-height:1.06;margin:0 0 clamp(22px,3vw,36px);max-width:760px}
+h2 em{font-style:normal;color:var(--red)}
+
+/* who */
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.w{border-radius:26px;padding:24px 22px 26px;min-height:220px;display:flex;flex-direction:column;transition:transform .2s}
+.w:hover{transform:translateY(-4px) rotate(-.5deg)}
+.w .e{font-size:38px;line-height:1;margin-bottom:auto}
+.w b{display:block;font-size:20px;line-height:1.2;margin:28px 0 6px}
+.w span{font-size:15px;color:var(--ink2)}
+.w1{background:var(--peach)} .w2{background:var(--mint)} .w3{background:var(--sky)} .w4{background:var(--red-soft)}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px}
+.f .n{font-family:var(--display);font-weight:800;font-size:clamp(46px,5.4vw,68px);letter-spacing:-.05em;line-height:.95;color:var(--red)}
+.f .n small{font-size:.38em;letter-spacing:-.02em;color:var(--ink)}
+.f p{margin:14px 0 0;color:var(--ink2);font-size:16px}
+.f .src{display:block;margin-top:10px;font-size:12.5px;color:var(--mute)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;position:relative}
+.st{background:var(--ink);color:var(--bg);border-radius:26px;padding:26px;position:relative;overflow:hidden}
+.st .k{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--red);color:#fff;font-family:var(--display);font-weight:800;font-size:20px;margin-bottom:22px}
+.st b{display:block;font-size:20px;margin-bottom:6px}
+.st span{color:#cfc6ba;font-size:15.5px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(8px,4vw,48px)}
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:10px}
+summary{list-style:none;cursor:pointer;font-weight:800;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-weight:700;transition:transform .2s,background .2s}
+details[open] summary:after{transform:rotate(45deg);background:var(--red);color:#fff}
+details p{margin:10px 0 0;color:var(--ink2);font-size:16px}
+
+/* final */
+.final{background:var(--red);color:#fff;border-radius:clamp(26px,4vw,40px);padding:clamp(30px,5vw,64px);position:relative;overflow:hidden}
+.final:before,.final:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.final:before{width:360px;height:360px;right:-90px;top:-120px}
+.final:after{width:220px;height:220px;right:120px;bottom:-140px}
+.final > *{position:relative;z-index:1}
+.final h2{color:#fff;margin-bottom:12px}
+.final .lead{font-size:clamp(17px,1.3vw + 10px,20px);max-width:560px;margin:0 0 26px;color:#fff3ef}
+.panel{background:#fff;color:var(--ink);border-radius:24px;padding:clamp(18px,3vw,26px);max-width:620px}
+.agree{display:flex;gap:12px;align-items:flex-start;font-size:15px;margin:0 0 18px;cursor:pointer}
+.agree input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--ink);margin:0;display:grid;place-items:center;cursor:pointer;background:#fff}
+.agree input:checked{background:var(--red);border-color:var(--red)}
+.agree input:checked:after{content:"";width:10px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
+.agree a{font-weight:700;color:var(--ink)}
+.go{width:100%;background:var(--ink);color:#fff;box-shadow:none}
+.go:hover{background:#000}
+.go.off{opacity:.38;cursor:not-allowed;transform:none}
+.hint{margin-top:10px;font-size:14px;color:var(--mute);text-align:center}
+.shake{animation:sh .4s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+footer{padding:34px 0 120px;font-size:12.5px;color:var(--mute);line-height:1.6}
+
+/* sticky */
+.sticky{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:none;transition:.25s}
+.sticky .btn{width:100%;padding:17px}
+.sticky.hide{opacity:0;pointer-events:none;transform:translateY(24px)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* breakpoints */
+@media (max-width:1024px){
+  .who{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .stage{order:2}
+  .facts,.steps{grid-template-columns:1fr}
+  .faq{grid-template-columns:1fr}
+  .sticky{display:block}
+  .w{min-height:0}
+  .w .e{margin-bottom:0}
+  .w b{margin-top:16px}
+}
+@media (max-width:520px){
+  .top-cta{display:none}
+  .seg{display:flex;width:100%}
+  .seg button{flex:1;padding:11px 8px;font-size:14px}
+  .actions .btn{width:100%}
+  .who{grid-template-columns:1fr}
+  .chip{display:none!important}
+  .phone{width:min(250px,68vw)}
+}
+@media (max-width:380px){
+  h1{font-size:29px}
+  .row .d{display:none}
+  .row .t{font-size:12.5px}
+  .seg button{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  h1 .hl path{stroke-dashoffset:0}
+}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.pay span{background:var(--bg);border-radius:12px;padding:9px 10px;font-size:12.5px;font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="logo" href="#"><i></i>Своё дело</a>
+  <a class="top-cta" href="#start">Подключить онлайн</a>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag"><b>от 1 дня</b><span id="tagText">подключение полностью онлайн</span></span>
+      <h1 id="h1">Приём оплаты <span class="hl">онлайн<svg viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 14 C 80 4, 200 4, 297 12"/></svg></span></h1>
+      <p class="sub" id="sub">Карты, СБП и электронные кошельки на сайте, в соцсетях и по ссылке в мессенджере. Подходит ИП, ООО и самозанятым. Комиссия только за успешные платежи.</p>
+      <div class="seg" role="group" aria-label="Кто вы">
+        <button type="button" data-set="biz" aria-pressed="true">ИП или ООО</button>
+        <button type="button" data-set="npd" aria-pressed="false">Самозанятый</button>
+      </div>
+      <div class="actions">
+        <a class="btn" href="#start">Начать подключение</a>
+        <div class="trust"><span class="ic">🛡️</span><span>Заявка на сайте платёжного<br>сервиса, не на этой странице</span></div>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="blob"></div>
+      <div class="phone">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="scr-h">Оплата заказа</div>
+          <div class="scr-s">ваш магазин · 2 490 ₽</div>
+          <div class="prog"><i id="prog"></i></div>
+          <div class="row"><span class="c">✓</span><div><div class="t">Покупатель выбрал способ</div><div class="d">карта, СБП или кошелёк</div></div></div>
+          <div class="row"><span class="c">✓</span><div><div class="t">Платёж прошёл</div><div class="d">за пару секунд</div></div></div>
+          <div class="row"><span class="c">✓</span><div><div class="t">Чек отправлен</div><div class="d">покупателю и в налоговую</div></div></div>
+          <div class="row"><span class="c">✓</span><div><div class="t">Деньги на счёте</div><div class="d">по графику выплат</div></div></div>
+          <div class="done" id="done">Оплачено 🎉</div>
+        </div>
+      </div>
+      <div class="chip a"><b>от 1 дня</b>до первых платежей</div>
+      <div class="chip b"><b>без сайта</b>можно по ссылке</div>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon" aria-hidden="true">
+  <div class="track">
+    <span>Банковские карты</span><span>СБП</span><span>Оплата по ссылке</span><span>Готовые модули для сайта</span><span>Комиссия только за успешные платежи</span><span>Чеки по 54-ФЗ</span>
+    <span>Банковские карты</span><span>СБП</span><span>Оплата по ссылке</span><span>Готовые модули для сайта</span><span>Комиссия только за успешные платежи</span><span>Чеки по 54-ФЗ</span>
+  </div>
+</div>
+
+<section class="s">
+  <div class="wrap">
+    <h2 class="rv">Кому <em>подойдёт</em></h2>
+    <div class="who">
+      <div class="w w1 rv"><span class="e">🛒</span><b>Интернет-магазинам</b><span>Готовые модули для популярных конструкторов и CMS, есть API.</span></div>
+      <div class="w w2 rv"><span class="e">🎓</span><b>Онлайн-школам и экспертам</b><span>Разовые платежи и автоплатежи для подписок и курсов.</span></div>
+      <div class="w w3 rv"><span class="e">💬</span><b>Продажам в соцсетях</b><span>Без сайта: отправляете клиенту ссылку или счёт на оплату.</span></div>
+      <div class="w w4 rv"><span class="e">🧾</span><b>Самозанятым</b><span>Отдельное решение для самозанятых, деньги приходят на счёт.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:0">
+  <div class="wrap">
+    <h2 class="rv">Как это <em>работает</em></h2>
+    <div class="steps">
+      <div class="st rv"><span class="k">1</span><b>Регистрация</b><span>На сайте сервиса по почте и телефону, это бесплатно.</span></div>
+      <div class="st rv"><span class="k">2</span><b>Договор онлайн</b><span>Нужен паспорт руководителя, для некоторых видов деятельности лицензия.</span></div>
+      <div class="st rv"><span class="k">3</span><b>Первые платежи</b><span>Ставите готовый модуль на сайт или выставляете счета по ссылке.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:0">
+  <div class="wrap faq">
+    <h2 class="rv">Частые <em>вопросы</em></h2>
+    <div class="rv">
+      <details><summary>Сколько стоит приём платежей?</summary><p>Абонентской платы нет, сервис берёт процент только с успешных платежей. Актуальные тарифы по каждому способу оплаты смотрите на сайте сервиса перед подключением.</p></details>
+      <details><summary>Можно без сайта?</summary><p>Да. Можно выставлять счета и отправлять ссылку на оплату в мессенджере, соцсетях или по почте.</p></details>
+      <details><summary>Нужна ли онлайн-касса?</summary><p>Чеки по 54-ФЗ нужны большинству продавцов. У сервиса есть встроенное решение для отправки чеков. Самозанятые формируют чек в «Мой налог».</p></details>
+      <details><summary>Сколько ждать подключения?</summary><p>От одного дня. Срок зависит от проверки документов и вида деятельности.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="s" style="padding-top:0" id="start">
+  <div class="wrap">
+    <div class="final rv">
+      <h2>Начните принимать оплату онлайн</h2>
+      <p class="lead">Нажмите кнопку, откроется страница подключения на сайте платёжного сервиса. Заявку вы заполняете там сами.</p>
+      <div class="panel">
+        <div class="pay"><span>Карты</span><span>СБП</span><span>Кошельки</span></div>
+        <button class="btn go" id="go" style="margin-top:16px">Перейти к подключению</button>
+        <div class="hint">Регистрация на сайте сервиса бесплатная</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Страница частного лица, не является официальным сайтом платёжного сервиса. Услуги приёма платежей оказывает ООО НКО «ЮМани» (лицензия Банка России № 3510-К). Решение о подключении принимает сервис. Переход выполняется по партнёрской ссылке: за заявку автор страницы получает вознаграждение, для вас стоимость и условия не меняются. Реклама.
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#start">Начать подключение</a></div>
+
+<script>
+var METRIKA_ID = 114960716;
+var LINK = "https://trk.ppdu.ru/click?uid=230737&oid=1028&erid=2SDnjeo3nno&siteId=1734&sub1=direct_yk";
+var HEADS = {
+  npd: {h1:'Приём оплаты <span class="hl">для самозанятых</span>', sub:"Принимайте оплату картой и по СБП на сайте, в соцсетях и по ссылке. Подключение онлайн, комиссия только за успешные платежи.", tag:"для самозанятых"},
+  link:{h1:'Оплата <span class="hl">по ссылке</span>', sub:"Без сайта: отправьте клиенту ссылку на оплату в мессенджере или соцсетях. Карты, СБП, кошельки.", tag:"без сайта"}
+};
+if (METRIKA_ID) {
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+  m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+  (window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+  ym(METRIKA_ID,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+}
+function goal(name, cb){ if (window.ym && METRIKA_ID) { ym(METRIKA_ID,"reachGoal",name,{},cb); } else if (cb) cb(); }
+
+var qs = new URLSearchParams(location.search), who = "biz";
+var head = HEADS[qs.get("h")];
+if (head) {
+  var svg = document.querySelector('#h1 .hl svg').outerHTML;
+  document.getElementById("h1").innerHTML = head.h1.replace('</span>', svg + '</span>');
+  document.getElementById("sub").textContent = head.sub;
+  document.getElementById("tagText").textContent = head.tag;
+  if (qs.get("h") === "npd") who = "npd";
+}
+document.querySelectorAll("[data-set]").forEach(function(b){
+  b.setAttribute("aria-pressed", b.dataset.set === who ? "true" : "false");
+  b.addEventListener("click", function(){ who = b.dataset.set; document.querySelectorAll("[data-set]").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); });
+});
+
+var timer;
+(function animate(){
+  var rows = [].slice.call(document.querySelectorAll('.row')), prog = document.getElementById("prog"), done = document.getElementById("done");
+  rows.forEach(function(r){ r.classList.remove("on"); }); done.classList.remove("on"); prog.style.width = "0";
+  var i = 0;
+  (function next(){
+    if (i < rows.length) { rows[i++].classList.add("on"); prog.style.width = (i/rows.length*100) + "%"; timer = setTimeout(next, 700); }
+    else { done.classList.add("on"); timer = setTimeout(animate, 3200); }
+  })();
+})();
+
+var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold:.1});
+document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+var sticky = document.getElementById("sticky"), vis = {start:false, hero:true};
+function upd(){ sticky.classList.toggle("hide", vis.start || vis.hero); }
+new IntersectionObserver(function(es){ vis.start = es[0].isIntersecting; upd(); }, {threshold:.05}).observe(document.getElementById("start"));
+new IntersectionObserver(function(es){ vis.hero = es[0].isIntersecting; upd(); }, {threshold:0}).observe(document.querySelector(".hero .actions"));
+upd();
+
+document.getElementById("go").addEventListener("click", function(){
+  var left = false;
+  function leave(){ if (!left){ left = true; location.href = LINK + "&sub2=" + who; } }
+  goal("go_pay", leave);   // цель Метрики go_pay
+  setTimeout(leave, 800);
+});
+</script>
+</body>
+</html>
